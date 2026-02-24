@@ -1,0 +1,16 @@
+PC terminal:
+ros2 launch raspimouse_navigation pc_navigation.launch.py map:=/home/tro/maps/room_cartographer.yaml params_file:=/home/tro/custom_nav_config/my_raspimouse.yaml
+
+ros2 launch raspimouse_navigation pc_navigation.launch.py map:=/home/tro/maps/.yaml
+
+cd ~/ros2_ws
+source install/setup.bash
+ros2 launch lidar_merger lidar_merger.launch.py
+
+cd ~/ros2_ws
+source install/setup.bash
+ros2 launch ir_converter ir_to_pointcloud.launch.py
+
+RPI terminal: 
+LiDAR 1:
+ros2 launch raspimouse_navigation robot_navigation.launch.py lidar:=ydlidar
